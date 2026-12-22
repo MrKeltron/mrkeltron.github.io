@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work &amp; Services — MrKeltron</title>
+<meta name="description" content="Projects by MrKeltron: Android apps (Klangwerk Equalizer, ToneAge), web tools (ear age test), embedded/CAN-bus firmware and Raspberry Pi builds — plus small freelance builds.">
+<link rel="canonical" href="https://mrkeltron.github.io/work/">
+<style>
+body{margin:0;background:radial-gradient(1100px 600px at 80% -10%, #123047 0%, transparent 55%), #0b1220;color:#e8eef7;font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px 64px}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:20px 0;flex-wrap:wrap;gap:8px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:#e8eef7;text-decoration:none}
+.brand .dot{width:11px;height:11px;border-radius:50%;background:#2dd4bf;box-shadow:0 0 14px #2dd4bf}
+nav a{color:#9fb0c6;text-decoration:none;margin-left:16px;font-size:14px}
+a{color:#2dd4bf}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.1;margin:18px 0 8px;letter-spacing:-.02em}
+.sub{color:#c3d0e2;font-size:18px}
+h2{font-size:clamp(21px,3.2vw,26px);margin:38px 0 10px}
+h3{font-size:18px;margin:22px 0 2px}
+p{margin:8px 0}
+.card{background:linear-gradient(180deg,#101b2e,#0d1626);border:1px solid #22324d;border-radius:16px;padding:18px 22px;margin:14px 0}
+.card p{color:#c3d0e2;margin:6px 0}
+.meta{font-size:13px;color:#9fb0c6;margin:2px 0 8px}
+.links{font-size:14px}
+.links a{margin-right:14px}
+ul{padding-left:22px} li{margin:6px 0}
+.cta{display:inline-block;margin:10px 0 4px;background:linear-gradient(135deg,#2dd4bf,#38bdf8);color:#04222b;font-weight:800;text-decoration:none;padding:14px 26px;border-radius:14px}
+.note{border-left:3px solid #fbbf24;background:#1a1608;border-radius:0 10px 10px 0;padding:12px 16px;color:#f3e4b8;font-size:14px;margin:18px 0}
+footer{border-top:1px solid #22324d;margin-top:44px;padding-top:18px;color:#9fb0c6;font-size:13px}
+footer a{color:#9fb0c6}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+th,td{border:1px solid #22324d;padding:8px 12px;text-align:left}
+th{background:#101b2e;color:#c3d0e2}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../"><span class="dot"></span>MrKeltron</a>
+    <nav><a href="../toneage/">Ear age test</a><a href="../toneage/protect-hearing.html">Hearing guides</a><a href="mailto:keltronprime@gmail.com">Contact</a></nav>
+  </header>
+
+  <h1>Things I build</h1>
+  <p class="sub">Android apps, small web tools, embedded/CAN-bus firmware and Raspberry Pi projects. Student developer — everything below I designed, built and shipped myself (with AI tools where noted).</p>
+
+  <h2>Selected projects</h2>
+
+  <div class="card">
+    <h3>Klangwerk Equalizer</h3>
+    <p class="meta">Android · live on Google Play · made by MrKeltron</p>
+    <p>A system-wide equalizer for Android: graphic &amp; parametric EQ, AutoEQ headphone correction, bass, treble, loudness, surround, compressor and peak limiter, per-device memory, presets and backups. Free with light ads, or remove them with a one-time purchase.</p>
+    <p class="links"><a href="https://play.google.com/store/apps/details?id=com.mrkeltron.klangwerk">Google Play</a><a href="https://mrkeltron.github.io/klangwerk/">Site</a><a href="https://mrkeltron.github.io/klangwerk/privacy.html">Privacy</a></p>
+  </div>
+
+  <div class="card">
+    <h3>ToneAge — ear age test</h3>
+    <p class="meta">Android app (in closed testing) + free web test</p>
+    <p>A guided tone test that estimates your “ear age” from the highest frequency you can hear, with a frequency explorer and plain-English results. The web version runs entirely in the browser with Web Audio.</p>
+    <p class="links"><a href="https://mrkeltron.github.io/toneage/">Try the web test</a><a href="https://mrkeltron.github.io/toneage/protect-hearing.html">Hearing guide</a><a href="https://mrkeltron.github.io/toneage/toneage-privacy.html">Privacy</a></p>
+  </div>
+
+  <div class="card">
+    <h3>ESP32 / Arduino CAN-bus bridge for a classic-car digital dash</h3>
+    <p class="meta">Embedded · Arduino Nano + MCP2515 · RealDash CAN</p>
+    <p>Firmware and wiring notes for a 1999 Lexus SC400 cluster conversion: reads 12 V and ground-switched inputs (turn signals, high beam, illumination, parking brake, door, oil, charge), a resistive fuel sender and an alternator exciter circuit, and broadcasts a documented CAN frame plus a matching RealDash XML layout. Compiles clean on Arduino Nano; host-tested.</p>
+    <p class="links"><a href="https://github.com/MrKeltron">More repos</a></p>
+  </div>
+
+  <div class="card">
+    <h3>Robotics &amp; vision</h3>
+    <p class="meta">FIRST Robotics Competition Team 4156 (2025–2026)</p>
+    <p>Java robot controls and a dual-vision ball-detection / auto-aim system on a Jetson Orin with a Limelight camera (WPILib NetworkTables).</p>
+  </div>
+
+  <div class="card">
+    <h3>Raspberry Pi &amp; in-car builds</h3>
+    <p class="meta">Linux · embedded · personal projects</p>
+    <p>A Raspberry Pi 5 system stack, a car head-unit launcher (Android/PC), and OBD-II / CAN experiments on a 2011 Ford Fusion.</p>
+  </div>
+
+  <h2>Small freelance builds</h2>
+  <p>I take on small, well-scoped projects. Fixed quote before I start; I only take work I can actually finish and verify.</p>
+  <table>
+    <tr><th>What</th><th>Typical examples</th></tr>
+    <tr><td>Single-page sites &amp; interactive tools</td><td>A clean landing page, a calculator/test/demo page with a responsive UI (like the ToneAge ear-age test)</td></tr>
+    <tr><td>Android apps &amp; utilities</td><td>Small Kotlin/Java tools, UI fixes, an app you need built from scratch</td></tr>
+    <tr><td>Arduino / ESP32 / CAN-bus firmware</td><td>Sensor nodes, CAN bridges, RealDash/display integrations, serial diagnostics</td></tr>
+    <tr><td>Python automation</td><td>Scripts to clean data, watch files, call APIs, or stitch tools together</td></tr>
+  </table>
+  <p class="meta">Student rates; small jobs from around $100–$300 depending on scope. If it's not a fit, I'll say so and point you somewhere better.</p>
+  <a class="cta" href="mailto:keltronprime@gmail.com?subject=Small%20project%20enquiry">Email me about a project</a>
+
+  <div class="note">I'm a student developer, not an agency. I work on my own and keep scopes small, honest and testable. If you need something large (multi-month product work, certification, manufacturing), I'm not the right fit.</div>
+
+  <footer>
+    &copy; 2026 MrKeltron · <a href="../">Home</a> · <a href="../toneage/">Ear age test</a> · <a href="../toneage/protect-hearing.html">Protect your hearing</a> · <a href="mailto:keltronprime@gmail.com">keltronprime@gmail.com</a>
+  </footer>
+</div>
+</body>
+</html>
