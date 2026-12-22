@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ear Age Test — How old are your ears? | ToneAge</title>
+<meta name="description" content="Take a free 2-minute ear age test. Find out which high frequencies you can still hear and what that suggests about your listening age. Headphones recommended. Not a medical test.">
+<meta name="theme-color" content="#0b1220">
+<link rel="canonical" href="https://mrkeltron.github.io/toneage/">
+<meta property="og:title" content="Ear Age Test — How old are your ears?">
+<meta property="og:description" content="A free 2-minute tone test. Find out which high frequencies you can still hear.">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --bg:#0b1220; --panel:#101b2e; --panel2:#0d1626; --line:#22324d;
+  --text:#e8eef7; --muted:#9fb0c6; --teal:#2dd4bf; --amber:#fbbf24; --red:#f87171;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:radial-gradient(1100px 600px at 80% -10%, #123047 0%, transparent 55%), var(--bg);
+  color:var(--text);
+  font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--teal)}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px 64px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:.02em;color:var(--text);text-decoration:none}
+.brand .dot{width:11px;height:11px;border-radius:50%;background:var(--teal);box-shadow:0 0 14px var(--teal)}
+nav.topnav a{color:var(--muted);text-decoration:none;margin-left:16px;font-size:14px}
+nav.topnav a:hover{color:var(--text)}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.05;letter-spacing:-.02em;margin:22px 0 14px}
+h1 span{color:var(--teal)}
+.sub{font-size:clamp(17px,2.4vw,20px);color:#c3d0e2;max-width:640px;margin:0 0 22px}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 12px;margin-bottom:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;cursor:pointer;font:inherit;font-weight:700;padding:15px 26px;background:linear-gradient(135deg,#2dd4bf,#38bdf8);color:#04222b;transition:transform .08s ease, filter .15s ease}
+.btn:hover{filter:brightness(1.07)} .btn:active{transform:scale(.985)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn.amber{background:linear-gradient(135deg,#fbbf24,#fb923c);color:#2b1700}
+.btn.red{background:linear-gradient(135deg,#f87171,#ef4444);color:#2b0808}
+.btn.big{font-size:19px;padding:18px 32px;border-radius:16px;flex:1}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin:18px 0}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.hide{display:none !important}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:6px}
+.hero-note{font-size:13px;color:var(--muted);margin-top:12px;max-width:600px}
+
+/* test */
+#testCard{padding:26px}
+.steprow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.step{font-size:13px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.bar{height:8px;background:#0a1424;border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.bar > i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#2dd4bf,#38bdf8);transition:width .25s ease}
+.freq{font-size:clamp(32px,7vw,52px);font-weight:800;letter-spacing:-.02em;margin:18px 0 2px}
+.freq small{font-size:18px;color:var(--muted);font-weight:600}
+.tonebox{display:flex;flex-direction:column;align-items:center;justify-content:center;height:170px;border-radius:14px;background:#081020;border:1px solid var(--line);margin:16px 0;position:relative;overflow:hidden}
+.tonebox .ring{width:112px;height:112px;border-radius:50%;border:2px solid #1e3a54;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--muted);text-align:center;line-height:1.3}
+.tonebox.playing .ring{border-color:var(--teal);color:var(--teal);animation:pulse 1.1s ease-in-out infinite;box-shadow:0 0 28px rgba(45,212,191,.28)}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.answer{display:flex;gap:12px;flex-wrap:wrap}
+.answer .btn{min-width:180px}
+.replay{background:none;border:0;color:var(--teal);font:inherit;font-weight:600;cursor:pointer;padding:8px 4px}
+.center{text-align:center}
+.bigage{font-size:clamp(44px,10vw,76px);font-weight:800;line-height:1;margin:8px 0 4px;letter-spacing:-.03em}
+.bigage span{color:var(--teal)}
+.resultlist{margin:14px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.resultlist li{background:#0a1424;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;color:var(--muted)}
+.resultlist b{color:var(--text)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tag{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--muted)}
+h2{font-size:clamp(22px,3.4vw,28px);letter-spacing:-.01em;margin:44px 0 10px}
+h3{font-size:18px;margin:24px 0 6px}
+p{margin:10px 0}
+ul{margin:10px 0;padding-left:22px} li{margin:6px 0}
+.faq details{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0;background:var(--panel2)}
+.faq summary{cursor:pointer;font-weight:700}
+.faq p{color:#c3d0e2;margin:8px 0 0}
+.note{border-left:3px solid var(--amber);background:#1a1608;border-radius:0 10px 10px 0;padding:12px 16px;color:#f3e4b8;font-size:14px;margin:16px 0}
+footer{border-top:1px solid var(--line);margin-top:48px;padding-top:20px;color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+footer a{color:var(--muted)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:560px){ .card{padding:18px} .answer .btn{min-width:0;flex:1} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./"><span class="dot"></span>ToneAge</a>
+    <nav class="topnav">
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a href="toneage-privacy.html">Privacy</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section id="hero">
+    <span class="pill">Free · 2 minutes · Headphones recommended</span>
+    <h1>How old are <span>your ears?</span></h1>
+    <p class="sub">Your ears have an age of their own. Take a quick tone test to see which high frequencies you can still hear — and what that suggests about your listening age.</p>
+    <div class="hero-cta">
+      <button class="btn big" id="startBtn" style="max-width:320px">Start the ear age test</button>
+      <a class="btn ghost" href="#how">How it works</a>
+    </div>
+    <p class="hero-note">For fun and general awareness. ToneAge is not a medical test and cannot diagnose hearing loss. If you have concerns about your hearing, talk to a hearing professional.</p>
+  </section>
+
+  <!-- TEST -->
+  <section class="card hide" id="testCard" aria-live="polite">
+    <div class="steprow">
+      <span class="step" id="stepLabel">Tone 1 of 7</span>
+      <span class="step" id="timeLabel">~2 min</span>
+    </div>
+    <div class="bar"><i id="progress"></i></div>
+
+    <div class="freq" id="freqLabel">8,000 <small>Hz</small></div>
+    <p class="muted small" id="freqNote">Turn your volume to a comfortable level before you begin.</p>
+
+    <div class="tonebox" id="tonebox">
+      <div class="ring" id="ringText">Press play<br>to begin</div>
+    </div>
+
+    <div class="center">
+      <button class="replay" id="replayBtn" type="button">▶ Play the tone again</button>
+    </div>
+
+    <div class="answer">
+      <button class="btn big" id="yesBtn" type="button">I hear it</button>
+      <button class="btn red big" id="noBtn" type="button">I don't hear it</button>
+    </div>
+    <p class="small muted" style="margin-top:14px">Only tap “I hear it” if you can actually hear a steady tone. It is normal not to hear the highest frequencies. If the sound is uncomfortable, stop the test.</p>
+  </section>
+
+  <!-- RESULT -->
+  <section class="card hide" id="resultCard" aria-live="polite">
+    <p class="step" style="margin:0">Your result</p>
+    <div class="center">
+      <div class="muted" style="margin-top:8px">Your ears sound about</div>
+      <div class="bigage" id="ageBig">Under 25</div>
+      <div class="muted" id="ageSub">You heard up to 18,000 Hz.</div>
+      <ul class="resultlist" id="resultList"></ul>
+      <div class="legend">
+        <span class="tag">Highest tone heard: <b id="maxHeard">—</b></span>
+        <span class="tag">Lowest tone missed: <b id="minMissed">—</b></span>
+      </div>
+    </div>
+    <h3 style="margin-top:26px">What this means</h3>
+    <p id="ageMeaning" class="muted"></p>
+    <div class="note">This is a rough, fun estimate from a simple tone test — not a hearing exam. Age, headphones, volume, background noise and your device's speakers all affect the result. If you are worried about your hearing, see a hearing professional.</div>
+    <div class="hero-cta" style="margin-top:18px">
+      <button class="btn" id="againBtn" type="button">Test again</button>
+      <button class="btn ghost" id="shareBtn" type="button">Share result</button>
+    </div>
+    <p class="small muted" style="margin-top:16px">The full ToneAge experience — a guided test, frequency explorer and plain-English results — is coming to Android on Google Play. <a href="toneage-privacy.html">Privacy policy</a>.</p>
+  </section>
+
+  <!-- CONTENT -->
+  <section id="how">
+    <h2>What is ear age?</h2>
+    <p>Your ears' “age” is a playful way to describe your high-frequency hearing. We are born able to detect very high pitches — up to around 20,000 Hz (20 kHz) — and the ability to hear the highest frequencies gradually declines over the years, especially after decades of everyday noise. By the time many people reach their 40s and 50s, tones above roughly 12–15 kHz are much harder to hear. That is why a teenager can often hear a high-pitched tone or a “mosquito” ringtone that an adult cannot.</p>
+    <p>Because high-frequency hearing changes in a fairly predictable way, the highest frequency you can reliably hear is often used as a rough, unofficial indicator of “ear age.” It is not a clinical measurement — but it is a fun way to see where your ears stand.</p>
+
+    <h2 id="howitworks">How this test works</h2>
+    <p>You will hear up to seven short tones, from 8,000 Hz up to 20,000 Hz. Each tone is a pure sine wave played at a gentle, steady volume. For each one, answer honestly: <b>I hear it</b> or <b>I don't hear it</b>. After the last tone, the test finds the highest frequency you heard and maps it to a rough “ear age” band.</p>
+    <ul>
+      <li><b>Use headphones.</b> Phone speakers and laptop speakers often cannot reproduce high frequencies well, so you may miss tones you can actually hear.</li>
+      <li><b>Sit somewhere quiet.</b> Background noise masks high tones, especially the quiet ones.</li>
+      <li><b>Set a comfortable volume first.</b> Too low and you will miss tones; too high is bad for your ears. Start low and raise it only until you can clearly hear the test tones.</li>
+      <li><b>Be patient with the highest tones.</b> 16 kHz and above are very high pitched and can be faint. Listen for 2–3 seconds before deciding.</li>
+    </ul>
+
+    <h2>Is this safe?</h2>
+    <p>Pure tones at a comfortable listening volume are not dangerous, but loud sound is. Keep the volume at a level you would happily listen to music at for an hour, and stop if anything feels uncomfortable or if your ears feel pressured. A good rule of thumb is the <b>60/60 rule</b>: no more than 60% of maximum volume, for no more than 60 minutes at a time — and take breaks from loud sound, especially with earbuds.</p>
+
+    <h2 id="faq">Questions &amp; answers</h2>
+    <div class="faq">
+      <details><summary>I can't hear anything at all. Is something wrong?</summary><p>Most likely your volume is too low, your device's speakers cannot play the highest tones, or you are in a noisy room. Try headphones, turn the volume up to a comfortable level, and test again. If you still cannot hear the low and mid tones, it is worth checking in with a hearing professional.</p></details>
+      <details><summary>Why can younger people hear higher frequencies?</summary><p>High-frequency hearing is the most fragile part of our hearing. The hair cells that detect the highest pitches are the first to be worn down by loud noise and by age, so the “top end” goes first. That is why people often say a high-pitched ringtone “sounds like nothing” to older adults.</p></details>
+      <details><summary>Does a high result mean my hearing is perfect?</summary><p>No. This test only checks whether you can hear a handful of pure tones. It does not measure speech clarity, hearing in noise, or your middle ear. It is a fun, rough check — not a hearing exam.</p></details>
+      <details><summary>Why does my result change between attempts?</summary><p>Volume, headphones, background noise and how long you listened all change the result. Try to keep the setup the same and use the same headphones each time.</p></details>
+      <details><summary>What is ToneAge?</summary><p>ToneAge is an Android app made by MrKeltron that turns this test into a guided experience, with a cleaner test flow, a frequency explorer and easy-to-read results. It is for fun and general awareness and is not a medical device. It is coming to Google Play soon.</p></details>
+    </div>
+
+    <div class="note" style="margin-top:26px">Privacy: this page runs entirely in your browser. Your answers are not sent anywhere or stored by us. See the <a href="toneage-privacy.html">ToneAge privacy policy</a> for the app.</div>
+  </section>
+
+  <footer>
+    <span>&copy; 2026 MrKeltron · ToneAge</span>
+    <span>
+      <a href="toneage-privacy.html">Privacy</a> ·
+      <a href="https://mrkeltron.github.io/">More apps</a> ·
+      <a href="mailto:keltronprime@gmail.com">keltronprime@gmail.com</a>
+    </span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var FREQS = [8000, 10000, 12000, 14000, 16000, 18000, 20000];
+  // rough age bands based on the highest frequency heard
+  function ageFor(freq){
+    if (freq >= 19000) return {age:"Under 20", sub:"You heard up to 19,000 Hz or higher — the very top of the range.", meaning:"Your ears are still picking up the very highest tones. That is typical of very young ears (and some lucky older ones). Protect them: keep the volume moderate and take breaks from loud sound."};
+    if (freq >= 17000) return {age:"Under 25", sub:"You heard up to 17,000–18,000 Hz.", meaning:"You are still hearing tones that many people in their late 20s and beyond cannot. High-frequency hearing is the first to fade — keep it that way by avoiding loud volumes, especially through earbuds."};
+    if (freq >= 15000) return {age:"Under 30", sub:"You heard up to 15,000–16,000 Hz.", meaning:"This is a common result for young adults. The very top notes are starting to slip away, but your ears still cover a wide range. Keep protecting them from loud sound."};
+    if (freq >= 13000) return {age:"Under 40", sub:"You heard up to 13,000–14,000 Hz.", meaning:"A lot of adults in their 30s land around here. High-frequency hearing naturally declines with age, and loud noise speeds that up — so keep the 60/60 rule in mind."};
+    if (freq >= 11000) return {age:"Under 50", sub:"You heard up to 11,000–12,000 Hz.", meaning:"This is a typical band for adults in their 40s. The top of the range has thinned out — that is normal with age. If you notice trouble following conversations, it is worth a hearing check."};
+    if (freq >= 9000) return {age:"Under 60", sub:"You heard up to 9,000–10,000 Hz.", meaning:"This is a common result for adults in their 50s. High tones are much harder to hear now. If background noise makes conversations hard, a hearing professional can help."};
+    return {age:"60+", sub:"You did not hear tones above 8,000 Hz.", meaning:"Your ears may be in the 60+ range — or your volume, headphones or device may simply be limiting the high tones. Try the test again with headphones and a comfortable volume. If you often struggle to hear conversations, see a hearing professional."};
+  }
+  var state = {i:0, results:[], ctx:null, timer:null, playing:false};
+  var $ = function(id){ return document.getElementById(id); };
+  var hero=$("hero"), testCard=$("testCard"), resultCard=$("resultCard");
+  var startBtn=$("startBtn"), againBtn=$("againBtn"), shareBtn=$("shareBtn");
+  var yesBtn=$("yesBtn"), noBtn=$("noBtn"), replayBtn=$("replayBtn");
+  var freqLabel=$("freqLabel"), stepLabel=$("stepLabel"), progress=$("progress");
+  var tonebox=$("tonebox"), ringText=$("ringText");
+
+  function fmt(n){ return n.toLocaleString("en-US"); }
+  function ensureCtx(){
+    if (!state.ctx){
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC){ alert("Your browser does not support audio playback. Try Chrome, Edge or Safari."); return null; }
+      state.ctx = new AC();
+    }
+    if (state.ctx.state === "suspended"){ state.ctx.resume(); }
+    return state.ctx;
+  }
+  function stopTone(){
+    if (state.timer){ clearTimeout(state.timer); state.timer=null; }
+    state.playing=false;
+    tonebox.classList.remove("playing");
+    ringText.innerHTML = "Press play<br>to begin";
+    replayBtn.textContent = "▶ Play the tone again";
+  }
+  function playTone(){
+    var ctx = ensureCtx(); if (!ctx) return;
+    stopTone();
+    var f = FREQS[state.i];
+    var osc = ctx.createOscillator();
+    var gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.value = f;
+    var now = ctx.currentTime;
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.16, now + 0.12);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(now); osc.stop(now + 4.2);
+    state.playing = true;
+    tonebox.classList.add("playing");
+    ringText.innerHTML = "Playing<br>" + fmt(f) + " Hz";
+    replayBtn.textContent = "↻ Play the tone again";
+    state.timer = setTimeout(function(){
+      if (state.playing){ state.playing=false; tonebox.classList.remove("playing"); ringText.innerHTML = "Did you<br>hear it?"; }
+    }, 4200);
+    osc.onended = function(){ try{ osc.disconnect(); gain.disconnect(); }catch(e){} };
+  }
+  function showTest(){
+    hero.classList.add("hide"); resultCard.classList.add("hide"); testCard.classList.remove("hide");
+    state.i = 0; state.results = [];
+    renderStep();
+    try{ testCard.scrollIntoView({behavior:"smooth", block:"start"}); }catch(e){}
+  }
+  function renderStep(){
+    var f = FREQS[state.i];
+    freqLabel.innerHTML = fmt(f) + " <small>Hz</small>";
+    stepLabel.textContent = "Tone " + (state.i+1) + " of " + FREQS.length;
+    progress.style.width = Math.round((state.i / FREQS.length) * 100) + "%";
+    tonebox.classList.remove("playing");
+    ringText.innerHTML = "Press play<br>to begin";
+    replayBtn.textContent = "▶ Play the tone";
+    yesBtn.disabled = false; noBtn.disabled = false;
+    // small hint
+    var note = $("freqNote");
+    note.textContent = (state.i === 0) ? "Turn your volume to a comfortable level first. Headphones give the most accurate result." :
+      (f >= 16000 ? "High tones can be faint. Listen for 2–3 seconds before answering." : "Answer honestly — there is no wrong answer.");
+  }
+  function answer(heard){
+    if (!state.playing && state.results.length === state.i) {
+      // allow answering even if the tone finished
+    }
+    stopTone();
+    state.results[state.i] = heard;
+    state.i++;
+    if (state.i >= FREQS.length){ finish(); return; }
+    renderStep();
+    setTimeout(playTone, 350);
+  }
+
+  function finish(){
+    var maxHeard = -1, minMissed = -1;
+    for (var k=0;k<FREQS.length;k++){
+      if (state.results[k] && FREQS[k] > maxHeard) maxHeard = FREQS[k];
+      if (!state.results[k] && minMissed === -1) minMissed = FREQS[k];
+    }
+    var top = maxHeard > 0 ? maxHeard : 8000;
+    var r = ageFor(top);
+    $("ageBig").textContent = r.age;
+    $("ageSub").textContent = r.sub;
+    $("ageMeaning").textContent = r.meaning;
+    $("maxHeard").textContent = maxHeard > 0 ? fmt(maxHeard) + " Hz" : "none";
+    $("minMissed").textContent = minMissed > 0 ? fmt(minMissed) + " Hz" : "none";
+    var list = $("resultList"); list.innerHTML = "";
+    for (var j=0;j<FREQS.length;j++){
+      var li = document.createElement("li");
+      li.innerHTML = "<b>" + fmt(FREQS[j]) + " Hz</b> — " + (state.results[j] ? "heard ✓" : "not heard");
+      if (!state.results[j]) li.style.color = "#7f8ea3";
+      list.appendChild(li);
+    }
+    testCard.classList.add("hide"); resultCard.classList.remove("hide");
+    try{ resultCard.scrollIntoView({behavior:"smooth", block:"start"}); }catch(e){}
+    state.lastResult = r.age + " (highest tone: " + (maxHeard>0?fmt(maxHeard)+" Hz":"none") + ")";
+  }
+
+  startBtn.addEventListener("click", function(){ ensureCtx(); showTest(); setTimeout(playTone, 300); });
+  againBtn.addEventListener("click", function(){ ensureCtx(); showTest(); setTimeout(playTone, 300); });
+  replayBtn.addEventListener("click", function(){ if (!state.playing) playTone(); });
+  yesBtn.addEventListener("click", function(){ answer(true); });
+  noBtn.addEventListener("click", function(){ answer(false); });
+  shareBtn.addEventListener("click", function(){
+    var text = "My ears sound about " + state.lastResult + " — take the free ear age test: ";
+    var url = "https://mrkeltron.github.io/toneage/";
+    if (navigator.share){ navigator.share({title:"Ear Age Test — ToneAge", text:text, url:url}).catch(function(){}); }
+    else if (navigator.clipboard){ navigator.clipboard.writeText(text + url).then(function(){ shareBtn.textContent = "Link copied ✓"; setTimeout(function(){ shareBtn.textContent = "Share result"; }, 1800); }); }
+    else { prompt("Copy this link:", url); }
+  });
+})();
+</script>
+</body>
+</html>
